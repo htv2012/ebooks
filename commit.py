@@ -15,7 +15,7 @@ def get_modified_dir():
         pathlib.Path(line.split()[-1]).parent.name
         for line in process.stdout.splitlines()
     )
-    common_dir, count = dirs.most_common(1)[0]
+    common_dir, _count = dirs.most_common(1)[0]
     return common_dir
 
 
@@ -23,8 +23,8 @@ def main():
     modified_dir = get_modified_dir()
     now = datetime.datetime.now()
     message = modified_dir + now.strftime(" %Y-%m-%d %H:%M")
-    run(["git", "commit", "-a", "-m", message])
-    run(["git", "push"])
+    run(["git", "commit", "-a", "-m", message], check=False)
+    run(["git", "push"], check=False)
 
 
 if __name__ == "__main__":
